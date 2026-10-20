@@ -110,7 +110,7 @@ All images are locally hosted in `/public/media/`:
 ### Installation
 
 ```bash
-cd /Users/henryzhao/Desktop/Volta/chey-florist
+cd /Users/henryzhao/Desktop/Novus/chey-florist
 
 # Install dependencies
 npm install

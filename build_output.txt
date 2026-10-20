@@ -1,5 +1,5 @@
 
-> volta-base-template@1.0.0 build
+> chey-florist@1.0.0 build
 > next build
 
 ▲ Next.js 16.1.6 (Turbopack)
