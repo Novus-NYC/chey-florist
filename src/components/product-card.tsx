@@ -65,8 +65,14 @@ export function ProductCard({ name, slug, price, imagePath, category, badges = [
           </h3>
         </div>
         <div className="text-right shrink-0">
-          <div className="eyebrow text-ink/40 mb-1">From</div>
-          <div className="display italic text-xl text-oxblood">{formatUsd(price)}</div>
+          {price === null ? (
+            <div className="display italic text-xl text-oxblood">Call for pricing</div>
+          ) : (
+            <>
+              <div className="eyebrow text-ink/40 mb-1">From</div>
+              <div className="display italic text-xl text-oxblood">{formatUsd(price)}</div>
+            </>
+          )}
         </div>
       </div>
     </Link>

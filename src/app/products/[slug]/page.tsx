@@ -87,7 +87,7 @@ export default function ProductPage() {
 
   const currentVariant = product.variants?.[selectedVariant];
   const handleAddToCart = () => {
-    if (product.availability !== 'available') return;
+    if (product.availability !== 'available' || product.price === null) return;
     add(product.slug);
     setAdded(true);
   };
@@ -173,7 +173,7 @@ export default function ProductPage() {
                     </div>
                   ) : (
                     <p className="text-3xl font-semibold text-ink">
-                      {formatUsd(product.price)}
+                      {product.price === null ? "Call for pricing" : formatUsd(product.price)}
                     </p>
                   )}
                 </div>
@@ -221,6 +221,7 @@ export default function ProductPage() {
 
               {/* CTA */}
               <div className="space-y-3 pt-6">
+                {product.price !== null && (
                 <button
                   onClick={handleAddToCart}
                   disabled={product.availability !== 'available'}
@@ -232,6 +233,7 @@ export default function ProductPage() {
                       : 'Add to Cart'
                     : 'Out of Stock'}
                 </button>
+                )}
                 <a
                   href="tel:(929) 216-7775"
                   className="block text-center px-6 py-4 border-2 border-gray-900 text-ink font-medium rounded-lg hover:bg-bone/60 transition"

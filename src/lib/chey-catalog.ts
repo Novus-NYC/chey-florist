@@ -19,7 +19,7 @@ function arrangement(
 ): Product {
   return {
     category, slug, name, leadTime, fullDescription,
-    price: Math.min(...options.map(([, price]) => price)),
+    price: options.length ? Math.min(...options.map(([, price]) => price)) : null,
     variants: options.map(([name, price], index) => ({ name, price, sku: `${slug}-${index + 1}` })),
     subcategory: '', compareAtPrice: null, availability: 'available',
     badges: [], imagePaths: [], sourcePageUrl: '', sourceMarkdownFile: '',
@@ -56,6 +56,8 @@ export const cheyArrangements = [
     'An all-white mixed floral arrangement for expressing sympathy.', [['Small', 60], ['Medium', 85], ['Large', 100]]),
   arrangement('sympathy', 'chey-floor-basket', 'Sympathy Floor Basket', 'Same-day availability',
     'Call to discuss flower choices and pricing for the service.', [['Starting price', 100]]),
+  arrangement('sympathy', 'chey-standing-spray', 'Standard Oval Standing Spray', 'Call to confirm timing',
+    'An oval standing spray with a choice of two accent colors. Call for a quote.', []),
   arrangement('sympathy', 'chey-standing-cross', 'Funeral Standing Cross', 'Same-day availability',
     'Standing floral crosses start at $250. Call to discuss colors and service timing.', [['Starting price', 250]]),
 ];
