@@ -89,6 +89,9 @@ export default function WeddingEventsPage() {
           <div className="grid gap-8 md:grid-cols-3">
             <div>
               <h3 className="display text-3xl mb-3">Prom</h3>
+              <div className="relative aspect-square mb-4">
+                <Image src="/chey-collection/prom-corsage.webp" alt="Prom corsage" fill className="object-cover" sizes="(min-width: 768px) 30vw, 90vw" />
+              </div>
               <p className="serif">Corsages $30, boutonnières $20, and prom bouquets by request.</p>
             </div>
             <div>
@@ -97,6 +100,9 @@ export default function WeddingEventsPage() {
             </div>
             <div>
               <h3 className="display text-3xl mb-3">Small events</h3>
+              <div className="relative aspect-square mb-4">
+                <Image src="/chey-collection/centerpieces.webp" alt="Five-inch cube centerpieces" fill className="object-cover" sizes="(min-width: 768px) 30vw, 90vw" />
+              </div>
               <ul className="serif space-y-2">
                 <li>4-inch cube centerpieces, $45 each. $40 each for more than six.</li>
                 <li>5-inch cube centerpieces, $55 each. $50 each for more than six.</li>

@@ -1,42 +1,17 @@
-'use client';
-
 import { Header, Footer, HeroBanner, ProductCard, AnnouncementBar } from '@/components';
 import { FeaturedArrangements } from '@/components/featured-arrangements';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-
-interface Product {
-  name: string;
-  slug: string;
-  price: number | null;
-  imagePaths: string[];
-  category: string;
-}
+import { featuredProducts } from '@/lib/data';
+import { featuredArrangements } from '@/lib/chey-catalog';
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const productsRes = await fetch('/api/products?limit=8&withImages=true');
-        const productsData = await productsRes.json();
-        setProducts(productsData);
-
-      } catch (error) {
-        console.error('Error loading data:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadData();
-  }, []);
+  const featuredSlugs = new Set(featuredArrangements.map((product) => product.slug));
+  const products = featuredProducts(10).filter((product) => !featuredSlugs.has(product.slug)).slice(0, 8);
 
   const occasions: { name: string; href: string; img: string; n: string }[] = [
-    { name: 'Birthday', href: '/collections/birthday', img: '/media/category-banner-birthday-6d5899ace2.webp', n: 'I' },
-    { name: 'Love & Romance', href: '/collections/love-romance', img: '/media/category-banner-love-and-romance-3661532b6f.webp', n: 'II' },
+    { name: 'Love & Romance', href: '/collections/love-romance', img: '/media/category-banner-love-and-romance-3661532b6f.webp', n: 'I' },
+    { name: 'Birthday', href: '/collections/birthday', img: '/media/category-banner-birthday-6d5899ace2.webp', n: 'II' },
     { name: 'Sympathy', href: '/sympathy', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp', n: 'III' },
     { name: 'Well Wishes', href: '/collections/well-wishes', img: '/media/category-banner-just-because-36edc515de.webp', n: 'IV' },
     { name: 'Just Because', href: '/collections/just-because', img: '/media/category-banner-just-because-36edc515de.webp', n: 'V' },
@@ -137,7 +112,7 @@ export default function HomePage() {
         </section>
 
         {/* FEATURED ARRANGEMENTS */}
-        {!loading && products.length > 0 && (
+        {products.length > 0 && (
           <section className="py-28 md:py-40">
             <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">

@@ -15,11 +15,11 @@ export function FeaturedArrangements({ category }: { category?: string }) {
           <Link key={product.slug} href={`/products/${product.slug}`}
             className="group flex overflow-hidden border border-moss/20 bg-bone/60 hover:border-moss transition-colors">
             {product.imagePaths[0] && (
-              <div className="relative w-1/3 shrink-0">
-                <Image src={product.imagePaths[0]} alt={product.name} fill className="object-cover" sizes="20vw" />
+              <div className="relative w-[45%] shrink-0 min-h-56">
+                <Image src={product.imagePaths[0]} alt={product.name} fill className="object-cover" sizes="(min-width: 768px) 24vw, 45vw" />
               </div>
             )}
-            <div className="p-7 md:p-9">
+            <div className="self-center p-4 sm:p-7 md:p-8">
               <h3 className="display text-3xl text-moss mb-2">{product.name}</h3>
               <p className="serif text-ink/80">{product.leadTime} · From {formatUsd(product.price)}</p>
               <span className="eyebrow link-edit inline-block mt-5">View arrangement →</span>
