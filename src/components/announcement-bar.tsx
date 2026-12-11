@@ -1,7 +1,7 @@
 'use client';
 
 const items = [
-  'Same-day delivery across Staten Island',
+  'Local Staten Island delivery · Same-day on select arrangements',
   'Atelier No. 509 · Forest Ave',
   'Hand-arranged · Never wired',
   'Est. — A decade of blooms',

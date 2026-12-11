@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     question: "Do you offer same-day delivery?",
-    answer: "Yes, we offer same-day delivery for orders placed before 1:00 PM local time. After 1:00 PM, we'll do our best to accommodate your request, but next-day delivery is more likely."
+    answer: "Same-day delivery is available on select arrangements. Check the product’s lead time and call to confirm availability."
   },
   {
     question: "Can I customize an arrangement?",
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: "Where do you deliver?",
-    answer: "We currently deliver to the greater metropolitan area and surrounding suburbs. Enter your zip code at checkout to confirm if we deliver to your location."
+    answer: "We deliver locally to select Staten Island ZIP codes. View the Delivery page to check your ZIP code and fee."
   }
 ];
 

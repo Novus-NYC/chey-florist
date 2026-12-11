@@ -1,6 +1,8 @@
 'use client';
 
 import { Header, Footer, AnnouncementBar, ProductCard } from '@/components';
+import { FeaturedArrangements } from '@/components/featured-arrangements';
+import { featuredArrangements } from '@/lib/chey-catalog';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { notFound } from 'next/navigation';
@@ -66,6 +68,7 @@ export default function CollectionPage() {
   if (error || !collection) notFound();
 
   const count = collection.products?.length ?? 0;
+  const products = collection.products.filter((product) => !featuredArrangements.some((featured) => featured.slug === product.slug && featured.category === slug));
   const prettyName = collection.name.replace(/&/g, '&');
 
   return (
@@ -111,12 +114,19 @@ export default function CollectionPage() {
           </div>
         </section>
 
+        <FeaturedArrangements category={slug} />
+        {slug === 'well-wishes' && (
+          <nav aria-label="Well Wishes occasions" className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-10 flex flex-wrap gap-6">
+            <Link href="/collections/get-well" className="eyebrow link-edit">Get Well Soon</Link>
+            <Link href="/collections/congratulations" className="eyebrow link-edit">Congratulations</Link>
+          </nav>
+        )}
         {/* Products */}
         <section className="py-20">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            {collection.products && collection.products.length > 0 ? (
+            {products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
-                {collection.products.map((product, i) => (
+                {products.map((product, i) => (
                   <div
                     key={product.slug}
                     style={{ animationDelay: `${(i % 4) * 0.08}s` }}

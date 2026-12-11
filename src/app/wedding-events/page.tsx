@@ -84,6 +84,27 @@ export default function WeddingEventsPage() {
           </div>
         </section>
 
+        <section className="max-w-[1400px] mx-auto px-6 lg:px-10 py-16" aria-labelledby="event-florals">
+          <h2 id="event-florals" className="display text-5xl mb-8">Special events</h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h3 className="display text-3xl mb-3">Prom</h3>
+              <p className="serif">Corsages $30, boutonnières $20, and prom bouquets by request.</p>
+            </div>
+            <div>
+              <h3 className="display text-3xl mb-3">Weddings</h3>
+              <p className="serif">Bridal and bridesmaid bouquets, groom’s boutonnières, wedding centerpieces, and family corsages and boutonnières.</p>
+            </div>
+            <div>
+              <h3 className="display text-3xl mb-3">Small events</h3>
+              <ul className="serif space-y-2">
+                <li>4-inch cube centerpieces, $45 each. $40 each for more than six.</li>
+                <li>5-inch cube centerpieces, $55 each. $50 each for more than six.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Sub categories */}
         <section className="border-y border-ink/15 bg-bone/50 py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">

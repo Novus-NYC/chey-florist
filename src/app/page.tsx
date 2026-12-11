@@ -1,6 +1,7 @@
 'use client';
 
 import { Header, Footer, HeroBanner, ProductCard, AnnouncementBar } from '@/components';
+import { FeaturedArrangements } from '@/components/featured-arrangements';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -13,27 +14,17 @@ interface Product {
   category: string;
 }
 
-interface Collection {
-  name: string;
-  slug: string;
-  type: string;
-}
-
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [, setCollections] = useState<Collection[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadData() {
       try {
-        const productsRes = await fetch('/api/products?limit=8');
+        const productsRes = await fetch('/api/products?limit=8&withImages=true');
         const productsData = await productsRes.json();
         setProducts(productsData);
 
-        const collectionsRes = await fetch('/api/collections');
-        const collectionsData = await collectionsRes.json();
-        setCollections(collectionsData);
       } catch (error) {
         console.error('Error loading data:', error);
       } finally {
@@ -45,11 +36,11 @@ export default function HomePage() {
 
   const occasions: { name: string; href: string; img: string; n: string }[] = [
     { name: 'Birthday', href: '/collections/birthday', img: '/media/category-banner-birthday-6d5899ace2.webp', n: 'I' },
-    { name: 'Anniversary', href: '/collections/anniversary', img: '/media/category-banner-anniversary-09371ef61a.webp', n: 'II' },
+    { name: 'Love & Romance', href: '/collections/love-romance', img: '/media/category-banner-love-and-romance-3661532b6f.webp', n: 'II' },
     { name: 'Sympathy', href: '/sympathy', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp', n: 'III' },
-    { name: 'Weddings & Events', href: '/wedding-events', img: '/media/category-banner-love-and-romance-3661532b6f.webp', n: 'IV' },
+    { name: 'Well Wishes', href: '/collections/well-wishes', img: '/media/category-banner-just-because-36edc515de.webp', n: 'IV' },
     { name: 'Just Because', href: '/collections/just-because', img: '/media/category-banner-just-because-36edc515de.webp', n: 'V' },
-    { name: 'Mother\'s Day', href: '/collections/mothers-day', img: '/media/dod-cat-banner-mothers-day-845b64e123.webp', n: 'VI' },
+    { name: 'Plants', href: '/collections/plants', img: '/media/t100-3a-c892433ac1.webp', n: 'VI' },
   ];
 
   return (
@@ -65,6 +56,7 @@ export default function HomePage() {
       />
 
       <main className="flex-1">
+        <FeaturedArrangements />
         {/* MANIFESTO — editorial intro */}
         <section className="py-28 md:py-40">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
@@ -92,10 +84,10 @@ export default function HomePage() {
                 </h2>
                 <div className="mt-12 grid md:grid-cols-2 gap-10">
                   <p className="sd-rise-soft serif text-lg md:text-xl text-ink/80 leading-relaxed dropcap" style={{ animationDelay: '0.15s' }}>
-                    For over a decade, Chey Florist has tended a small storefront on Forest Avenue. Each morning we open boxes from the market, sort stems by color and posture, and begin again. Nothing here is wired or stamped from a catalogue — every bouquet is conducted by hand, in our studio, on the same day it leaves us.
+                    For over a decade, Chey Florist has tended a small storefront on Forest Avenue. Each morning we open boxes from the market, sort stems by color and posture, and begin again. Our bouquets are arranged by hand in our studio.
                   </p>
                   <p className="sd-rise-soft serif text-lg md:text-xl text-ink/80 leading-relaxed" style={{ animationDelay: '0.3s' }}>
-                    We arrange for birthdays and quiet mornings, for new mothers and old friends, for funerals and first dates. We will deliver to a hospital, an office, a stoop in Stapleton, a chapel in West Brighton — the same afternoon, by our own hand. Tell us the colors you love and the person you'd like to move; we will compose the rest.
+                    We arrange for birthdays and quiet mornings, for new mothers and old friends, for funerals and first dates. We deliver to homes, hospitals, offices, and funeral homes in our local service area. Tell us the colors you love and the person you'd like to move; we will compose the rest.
                   </p>
                 </div>
 
@@ -127,7 +119,7 @@ export default function HomePage() {
                 {
                   n: '03',
                   title: 'Delivered the Same Afternoon',
-                  body: 'Orders placed before 1pm are hand-delivered across Staten Island that same day. We knock; we wait until someone smiles.',
+                  body: 'Same-day delivery is available on select arrangements. Check each product’s lead time and our Staten Island delivery ZIP codes.',
                 },
               ].map((p, i) => (
                 <div key={p.n} style={{ animationDelay: `${i * 0.15}s` }} className="sd-rise bg-cream p-10 md:p-12 group hover:bg-bone transition-colors duration-700">
@@ -274,7 +266,7 @@ export default function HomePage() {
                 </div>
                 <div className="lg:col-span-4 flex flex-col justify-end gap-5">
                   <p className="serif text-lg text-cream/80 leading-snug">
-                    Same-day delivery across Staten Island when ordered before 1pm. National delivery through our trusted partner florists.
+                    Local delivery to select Staten Island ZIP codes. Some arrangements are available for same-day delivery.
                   </p>
                   <div className="flex flex-col gap-3">
                     <Link href="/collections/all" className="group flex items-center justify-between gap-3 bg-cream text-ink rounded-full px-7 py-4 btn-press">

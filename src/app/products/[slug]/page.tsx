@@ -22,6 +22,7 @@ interface Product {
     price: number;
     sku: string;
   }>;
+  leadTime?: string;
   availability: string;
   badges: string[];
 }
@@ -104,7 +105,7 @@ export default function ProductPage() {
               Shop
             </Link>
             <span>/</span>
-            <Link href={`/collections/${product.category}`} className="hover:text-ink">
+            <Link href={product.category === "sympathy" ? "/sympathy" : `/collections/${product.category}`} className="hover:text-ink">
               {product.category}
             </Link>
             <span>/</span>
@@ -195,7 +196,7 @@ export default function ProductPage() {
               {product.variants && product.variants.length > 1 && (
                 <div>
                   <label className="block text-sm font-medium text-ink mb-3">
-                    Size
+                    Options
                   </label>
                   <div className="space-y-2">
                     {product.variants.map((variant, idx) => (
@@ -247,23 +248,14 @@ export default function ProductPage() {
                 </p>
               </div>
 
-              {/* Features */}
               <div className="grid grid-cols-2 gap-4 pt-6 border-t border-ink/15">
                 <div>
-                  <p className="text-sm text-ink/70 mb-1">Same-Day Delivery</p>
-                  <p className="font-medium">Available</p>
+                  <p className="text-sm text-ink/70 mb-1">Lead time</p>
+                  <p className="font-medium">{product.leadTime ?? 'Call to confirm'}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-ink/70 mb-1">Local Delivery Area</p>
-                  <p className="font-medium">Staten Island, NY</p>
-                </div>
-                <div>
-                  <p className="text-sm text-ink/70 mb-1">Order Before</p>
-                  <p className="font-medium">1:00 PM</p>
-                </div>
-                <div>
-                  <p className="text-sm text-ink/70 mb-1">Delivery Fee</p>
-                  <p className="font-medium">$15.00</p>
+                  <p className="text-sm text-ink/70 mb-1">Local delivery</p>
+                  <Link href="/delivery" className="font-medium underline">ZIP codes and fees</Link>
                 </div>
               </div>
             </div>

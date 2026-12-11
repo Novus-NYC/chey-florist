@@ -31,6 +31,8 @@ export async function GET(request: NextRequest) {
       result = result.filter((p) => matches.has(p.slug));
     }
 
+    if (searchParams.get("withImages") === "true") result = result.filter((product) => product.imagePaths.length > 0);
+
     // Apply limit
     result = result.slice(0, limit);
 

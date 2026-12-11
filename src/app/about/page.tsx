@@ -56,7 +56,7 @@ export default function AboutPage() {
                 </li>
                 <li className="flex gap-3">
                   <span className="text-oxblood font-bold">•</span>
-                  <span>Local and nationwide delivery</span>
+                  <span>Local Staten Island delivery</span>
                 </li>
               </ul>
             </section>
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 We provide local delivery with a $15.00 delivery fee for each address in our service area.
               </p>
               <ul className="space-y-3 text-ink/80">
-                <li><strong>Same-Day Delivery:</strong> Orders must be received before 1:00 PM in the recipient's time zone</li>
+                <li><strong>Same-day delivery:</strong> Available on select arrangements. Call to confirm.</li>
                 <li><strong>Service Area:</strong> All of Staten Island, NY including area hospitals and funeral homes</li>
                 <li><strong>Operating Hours:</strong> Sunday 9 AM – 4 PM; Monday-Tuesday, Thursday 10 AM – 6 PM; Friday-Saturday 10 AM – 7 PM; Wednesday Closed</li>
               </ul>

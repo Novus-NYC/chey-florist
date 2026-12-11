@@ -20,7 +20,7 @@ export default function SympathyPage() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch('/api/collections/sympathy-bouquets');
+        const res = await fetch('/api/collections/sympathy');
         if (!res.ok) throw new Error('Failed to load sympathy collection');
         const data: { products?: Product[] } = await res.json();
         setProducts((data.products ?? []).slice(0, 8));

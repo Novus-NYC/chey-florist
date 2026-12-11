@@ -11,6 +11,7 @@ export type Product = {
   subcategory: string
   price: number | null
   compareAtPrice: number | null
+  leadTime?: string
   availability: string
   badges: string[]
   fullDescription: string
