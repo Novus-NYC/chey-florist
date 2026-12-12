@@ -60,3 +60,18 @@ npm run dev
 - [ ] Replace favicon + assets in `public/`
 - [ ] Update SEO metadata
 - [ ] (Optional) Update Novus credit link text / URL in the footer
+
+## Customer accounts and the blog
+
+Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the deployment and local development environments. Apply the SQL files in `supabase/migrations` in order to a dedicated Supabase project.
+
+Enable email sign-ins and account creation in Supabase Auth. Configure production SMTP and include `{{ .Token }}` in the Magic Link email template so the sign-in page can verify emailed codes. The shop needs only the publishable key. Account sessions use Supabase’s access-token lifetime.
+
+After the owner signs in once and verifies their email, grant that specific Supabase user ID owner access using the SQL editor:
+
+```sql
+insert into chey_private.owners (user_id)
+values ('OWNER_USER_UUID');
+```
+
+The owner can then open **Owner dashboard** from **Account** to write or publish posts and view verified customer accounts.
