@@ -3,11 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const eventLinks = [
-  { label: 'Prom', href: '/wedding-events/prom' },
-  { label: 'Weddings', href: '/wedding-events' },
-  { label: 'Small Events', href: '/wedding-events/small-events' },
-];
+import { eventLinks } from '@/lib/event-links';
 
 export function EventNavigation() {
   const pathname = usePathname();
@@ -15,7 +11,7 @@ export function EventNavigation() {
   return (
     <nav aria-label="Event categories" className="border-b border-ink/15 bg-bone/50">
       <div className="mx-auto flex max-w-[1400px] gap-x-6 overflow-x-auto px-6 sm:gap-x-10 lg:px-10">
-        {eventLinks.map(({ href, label }) => {
+        {eventLinks.map(([label, href]) => {
           const current = pathname === href;
           return (
             <Link
