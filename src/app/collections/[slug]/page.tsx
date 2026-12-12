@@ -138,7 +138,6 @@ export default function CollectionPage() {
                       price={product.price}
                       imagePath={product.imagePaths?.[0]}
                       category={product.category}
-                      index={i}
                     />
                   </div>
                 ))}

@@ -11,20 +11,12 @@ interface ProductCardProps {
   imagePath?: string;
   category: string;
   badges?: string[];
-  index?: number;
 }
 
-export function ProductCard({ name, slug, price, imagePath, category, badges = [], index = 0 }: ProductCardProps) {
-  const num = String(index + 1).padStart(2, '0');
+export function ProductCard({ name, slug, price, imagePath, category, badges = [] }: ProductCardProps) {
   return (
     <Link href={`/products/${slug}`} className="flower-card group block">
       <div className="relative">
-        {/* Corner index badge — small ink pill, legible on any image */}
-        <div className="absolute top-4 left-4 z-10">
-          <span className="eyebrow inline-flex items-center gap-2 bg-ink/85 text-cream px-2.5 py-1 backdrop-blur-sm rounded-full">
-            № {num}
-          </span>
-        </div>
         {badges.length > 0 && (
           <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
             {badges.map((badge) => (

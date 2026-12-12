@@ -98,7 +98,6 @@ export default function AllProductsPage() {
                         price={product.price}
                         imagePath={product.imagePaths?.[0]}
                         category={product.category}
-                        index={(page - 1) * itemsPerPage + i}
                       />
                     </div>
                   ))}

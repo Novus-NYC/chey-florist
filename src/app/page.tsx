@@ -9,13 +9,13 @@ export default function HomePage() {
   const featuredSlugs = new Set(featuredArrangements.map((product) => product.slug));
   const products = featuredProducts(10).filter((product) => !featuredSlugs.has(product.slug)).slice(0, 8);
 
-  const occasions: { name: string; href: string; img: string; n: string }[] = [
-    { name: 'Love & Romance', href: '/collections/love-romance', img: '/media/category-banner-love-and-romance-3661532b6f.webp', n: 'I' },
-    { name: 'Birthday', href: '/collections/birthday', img: '/media/category-banner-birthday-6d5899ace2.webp', n: 'II' },
-    { name: 'Sympathy', href: '/sympathy', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp', n: 'III' },
-    { name: 'Well Wishes', href: '/collections/well-wishes', img: '/media/category-banner-just-because-36edc515de.webp', n: 'IV' },
-    { name: 'Just Because', href: '/collections/just-because', img: '/media/category-banner-just-because-36edc515de.webp', n: 'V' },
-    { name: 'Plants', href: '/collections/plants', img: '/media/t100-3a-c892433ac1.webp', n: 'VI' },
+  const occasions = [
+    { name: 'Love & Romance', href: '/collections/love-romance', img: '/media/category-banner-love-and-romance-3661532b6f.webp' },
+    { name: 'Birthday', href: '/collections/birthday', img: '/media/category-banner-birthday-6d5899ace2.webp' },
+    { name: 'Sympathy', href: '/sympathy', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp' },
+    { name: 'Well Wishes', href: '/collections/well-wishes', img: '/media/category-banner-just-because-36edc515de.webp' },
+    { name: 'Just Because', href: '/collections/just-because', img: '/media/category-banner-just-because-36edc515de.webp' },
+    { name: 'Plants', href: '/collections/plants', img: '/media/t100-3a-c892433ac1.webp' },
   ];
 
   return (
@@ -37,7 +37,6 @@ export default function HomePage() {
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-3">
-                <div className="eyebrow text-gold mb-4">№ 01</div>
                 <div className="eyebrow text-ink/60">A Manifesto</div>
                 <div className="mt-10 hidden lg:block">
                   <svg viewBox="0 0 80 80" className="w-20 h-20 text-moss animate-sway">
@@ -76,33 +75,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* PRACTICES — 3 columns with serif numbers */}
+        {/* STUDIO PRACTICES */}
         <section className="border-y border-ink/15 bg-bone/60 py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="grid md:grid-cols-3 gap-px bg-ink/10">
               {[
                 {
-                  n: '01',
                   title: 'Gathered at Dawn',
                   body: 'Stems are selected at the wholesale market each morning. Only what is in peak condition makes it into the studio that day.',
                 },
                 {
-                  n: '02',
                   title: 'Composed by Hand',
                   body: 'We never use wire armatures or shortcuts. Each bouquet is built stem by stem, breath by breath, by the florist who signs the card.',
                 },
                 {
-                  n: '03',
                   title: 'Delivered the Same Afternoon',
                   body: 'Same-day delivery is available on select arrangements. Check each product’s lead time and our Staten Island delivery ZIP codes.',
                 },
               ].map((p, i) => (
-                <div key={p.n} style={{ animationDelay: `${i * 0.15}s` }} className="sd-rise bg-cream p-10 md:p-12 group hover:bg-bone transition-colors duration-700">
-                  <div className="flex items-baseline gap-4 mb-8">
-                    <span className="display italic text-6xl text-moss">{p.n}</span>
-                    <span className="h-px flex-1 bg-ink/30" />
-                    <span className="eyebrow text-ink/40">Practice</span>
-                  </div>
+                <div key={p.title} style={{ animationDelay: `${i * 0.15}s` }} className="sd-rise bg-cream p-10 md:p-12 group hover:bg-bone transition-colors duration-700">
                   <h3 className="display text-3xl text-ink mb-4 leading-tight">{p.title}</h3>
                   <p className="serif text-lg text-ink/75 leading-relaxed">{p.body}</p>
                 </div>
@@ -118,7 +109,7 @@ export default function HomePage() {
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
                 <div>
                   <div className="eyebrow text-gold mb-5 flex items-center gap-3">
-                    <span>№ 02</span><span className="w-10 h-px bg-ink/40" /><span>From the Studio</span>
+                    From the Studio
                   </div>
                   <h2 className="sd-rise display text-5xl md:text-7xl font-light leading-[0.95] tracking-[-0.02em]">
                     This week's <span className="italiana italic text-moss">compositions</span>
@@ -142,7 +133,6 @@ export default function HomePage() {
                       price={product.price}
                       imagePath={product.imagePaths?.[0]}
                       category={product.category}
-                      index={i}
                     />
                   </div>
                 ))}
@@ -159,7 +149,7 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
               <div>
                 <div className="eyebrow text-blush mb-5 flex items-center gap-3">
-                  <span>№ 03</span><span className="w-10 h-px bg-cream/40" /><span>By Occasion</span>
+                  By Occasion
                 </div>
                 <h2 className="sd-rise display text-5xl md:text-7xl font-light leading-[0.95] tracking-[-0.02em]">
                   For every <span className="italiana italic text-blush">tender</span> moment.
@@ -187,8 +177,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-moss/95 via-moss/30 to-transparent" />
-                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between eyebrow text-cream/90">
-                    <span>{c.n}</span>
+                  <div className="absolute top-5 left-5 right-5 flex items-center justify-end eyebrow text-cream/90">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
                   </div>
                   <div className="absolute bottom-6 left-6 right-6">
@@ -208,7 +197,7 @@ export default function HomePage() {
         {/* TESTIMONIAL — pull quote */}
         <section className="py-32 md:py-44">
           <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
-            <div className="eyebrow text-gold mb-8">№ 04 — A Note Received</div>
+            <div className="eyebrow text-gold mb-8">A Note Received</div>
             <p className="sd-rise display font-light text-4xl md:text-6xl leading-[1.05] tracking-[-0.01em] text-ink">
               &ldquo;The arrangement <span className="italiana italic text-moss">arrived</span> right as the service began.
               Three people cried; one asked who made them. <span className="italiana italic text-oxblood">Cheyenne</span>, you composed a goodbye.&rdquo;

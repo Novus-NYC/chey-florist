@@ -34,12 +34,12 @@ export default function SympathyPage() {
   }, []);
 
   const subCollections = [
-    { name: 'Funeral Service Bouquets', slug: 'funeral-service-bouquets', img: '/media/category-banner-easter-bd3aabf223.webp', n: 'I' },
-    { name: 'Sympathy Bouquets', slug: 'sympathy-bouquets', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp', n: 'II' },
-    { name: 'Casket Sprays', slug: 'casket-sprays', img: '/media/ef-sympathy-spray-wreath-fts-116be2a707.webp', n: 'III' },
-    { name: 'Standing Sprays & Wreaths', slug: 'standing-sprays-wreaths', img: '/media/ef-sympathy-bouquet-fts-326a94947d.webp', n: 'IV' },
-    { name: 'Sympathy Plants', slug: 'sympathy-plants', img: '/media/category-banner-just-because-36edc515de.webp', n: 'V' },
-    { name: 'Tender Remembrance', slug: 'tender-remembrance-collection', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp', n: 'VI' },
+    { name: 'Funeral Service Bouquets', slug: 'funeral-service-bouquets', img: '/media/category-banner-easter-bd3aabf223.webp' },
+    { name: 'Sympathy Bouquets', slug: 'sympathy-bouquets', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp' },
+    { name: 'Casket Sprays', slug: 'casket-sprays', img: '/media/ef-sympathy-spray-wreath-fts-116be2a707.webp' },
+    { name: 'Standing Sprays & Wreaths', slug: 'standing-sprays-wreaths', img: '/media/ef-sympathy-bouquet-fts-326a94947d.webp' },
+    { name: 'Sympathy Plants', slug: 'sympathy-plants', img: '/media/category-banner-just-because-36edc515de.webp' },
+    { name: 'Tender Remembrance', slug: 'tender-remembrance-collection', img: '/media/beautiful-memories-collection-banner-ec7f6dd5b8.webp' },
   ];
 
   return (
@@ -82,7 +82,7 @@ export default function SympathyPage() {
                     />
                   </div>
                   <div className="absolute right-3 top-6 origin-top-right rotate-90 translate-x-full eyebrow text-cream/90">
-                    Plate II — Lilies, White Roses, Eucalyptus
+                    Lilies, White Roses, Eucalyptus
                   </div>
                 </div>
                 <div className="absolute -bottom-8 -left-6 bg-cream border border-ink/15 px-6 py-5 max-w-[240px] shadow-[0_30px_60px_-30px_rgba(26,22,18,0.4)]">
@@ -103,7 +103,6 @@ export default function SympathyPage() {
         <section className="border-y border-ink/15 bg-bone/50 py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
-              <div className="eyebrow text-gold mb-4">№ 01</div>
               <div className="eyebrow text-ink/60">A Note on Sending Flowers</div>
             </div>
             <div className="lg:col-span-8">
@@ -128,7 +127,7 @@ export default function SympathyPage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
               <div>
                 <div className="eyebrow text-gold mb-5 flex items-center gap-3">
-                  <span>№ 02</span><span className="w-10 h-px bg-ink/40" /><span>By Service</span>
+                  By Service
                 </div>
                 <h2 className="sd-rise display text-5xl md:text-7xl font-light leading-[0.95] tracking-[-0.02em]">
                   Six <span className="italiana italic text-moss">tributes</span>.
@@ -147,8 +146,8 @@ export default function SympathyPage() {
                     <Image src={c.img} alt={c.name} fill className="object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-[1200ms]" />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
-                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between eyebrow text-cream/90">
-                    <span>{c.n}</span><span className="opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                  <div className="absolute top-5 left-5 right-5 flex items-center justify-end eyebrow text-cream/90">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
                   </div>
                   <div className="absolute bottom-6 left-6 right-6">
                     <h3 className="display text-2xl md:text-3xl font-light text-cream leading-tight">{c.name}</h3>
@@ -166,7 +165,7 @@ export default function SympathyPage() {
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
                 <div>
                   <div className="eyebrow text-gold mb-5 flex items-center gap-3">
-                    <span>№ 03</span><span className="w-10 h-px bg-ink/40" /><span>Featured Arrangements</span>
+                    Featured Arrangements
                   </div>
                   <h2 className="sd-rise display text-5xl md:text-6xl font-light leading-[0.95]">
                     From the <span className="italiana italic text-moss">studio</span>
@@ -185,7 +184,6 @@ export default function SympathyPage() {
                       price={p.price}
                       imagePath={p.imagePaths?.[0]}
                       category={p.category}
-                      index={i}
                     />
                   </div>
                 ))}

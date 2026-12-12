@@ -4,13 +4,8 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream relative overflow-hidden mt-32">
-      {/* Giant wordmark backdrop */}
-      <div className="absolute inset-x-0 bottom-0 pointer-events-none select-none opacity-[0.07] flex justify-center">
-        <span className="display italic font-light text-[28vw] leading-[0.8] text-cream">Chey</span>
-      </div>
-
-      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 pt-24 pb-12">
+    <footer className="bg-ink text-cream mt-32">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-24 pb-12">
         {/* Top: invitation */}
         <div className="grid lg:grid-cols-12 gap-10 mb-20">
           <div className="lg:col-span-7">
@@ -84,7 +79,7 @@ export function Footer() {
         <div className="hairline opacity-30 mb-8" />
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 eyebrow text-cream/50">
-          <span>© MMXXVI · Chey Florist · Staten Island, NY</span>
+          <span>© 2026 · Chey Florist · Staten Island, NY</span>
           <span className="display italic text-cream/80">Le Jardin Privé</span>
           <span>
             Hand-arranged. Never wired.{' '}

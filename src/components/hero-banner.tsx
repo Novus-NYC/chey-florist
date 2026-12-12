@@ -79,7 +79,7 @@ export function HeroBanner({ title, subtitle, imagePath, ctaText, ctaLink }: Her
               <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
               {/* Vertical caption */}
               <div className="absolute right-3 top-6 origin-top-right rotate-90 translate-x-full eyebrow text-cream/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                Plate I — Garden Roses, Anemone, Eucalyptus
+                Garden Roses, Anemone, Eucalyptus
               </div>
             </div>
 
