@@ -7,14 +7,16 @@ type LoginState = { step: 'email' | 'code'; email?: string; message?: string };
 
 export async function loginAction(state: LoginState, form: FormData): Promise<LoginState> {
   if (!shopConfigured()) return { ...state, message: 'Sign-in is currently unavailable.' };
-  if (form.get('intent') === 'restart') return { step: 'email' };
+  const intent = form.get('intent');
+  if (intent === 'restart') return { step: 'email' };
+  if (intent !== 'request' && intent !== 'verify') return { step: 'email' };
 
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { step: 'email', message: 'Enter a valid email address.' };
   }
 
-  if (form.get('intent') === 'request') {
+  if (intent === 'request') {
     try {
       await shopRequest('/auth/v1/otp', { method: 'POST', body: { email, create_user: true } });
       return { step: 'code', email };
@@ -30,6 +32,9 @@ export async function loginAction(state: LoginState, form: FormData): Promise<Lo
     const result = await shopRequest<{ access_token: string; expires_in: number }>('/auth/v1/verify', {
       method: 'POST', body: { email, token: code, type: 'email' },
     });
+    if (!result.access_token || !Number.isSafeInteger(result.expires_in) || result.expires_in <= 0) {
+      throw new Error('Invalid session from auth provider');
+    }
     await setSession(result.access_token, result.expires_in);
   } catch {
     return { step: 'code', email, message: 'That code is invalid or expired. Try again or request a new code.' };

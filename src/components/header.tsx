@@ -9,6 +9,7 @@ import { eventLinks } from '@/lib/event-links';
 const links = [
   ['Gifts', '/collections/gifts'],
   ['Blog', '/blog'],
+  ['Account', '/account'],
 ] as const;
 
 const categoryLinks = [...occasionLinks, ['All flowers', '/collections/all']] as const;
@@ -78,7 +79,7 @@ export function Header() {
             Chey <span className="italiana italic font-normal">Florist</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7" aria-label="Main navigation">
             <NavDropdown label="Categories" items={categoryLinks} />
             <NavDropdown label="Events" items={eventLinks} />
             {links.map(([label, href]) => (

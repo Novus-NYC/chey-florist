@@ -66,7 +66,7 @@ export async function shopSession() {
   if (!token || !shopConfigured()) return null;
   const user = await shopRequest<{ id: string; email: string; email_confirmed_at?: string }>('/auth/v1/user', { token })
     .catch(() => null);
-  return user?.email_confirmed_at ? { user, token } : null;
+  return user?.id && user.email && user.email_confirmed_at ? { user, token } : null;
 }
 
 export async function requireSession() {
