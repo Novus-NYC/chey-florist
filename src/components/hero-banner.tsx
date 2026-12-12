@@ -86,7 +86,7 @@ export function HeroBanner({ title, subtitle, imagePath, ctaText, ctaLink }: Her
             {/* Wax-seal wheel — bottom-left, marginalia */}
             <div className="absolute -bottom-14 -left-10 hidden lg:block z-20">
               <div className="relative w-32 h-32 rounded-full bg-cream border border-ink/40 flex items-center justify-center shadow-[0_20px_40px_-20px_rgba(26,22,18,0.5)]">
-                <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full animate-slow-spin">
+                <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full sd-rotate">
                   <defs>
                     <path id="seal-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
                   </defs>

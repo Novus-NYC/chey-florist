@@ -115,7 +115,7 @@ export default function ProductPage() {
           <div className="grid md:grid-cols-2 gap-12">
             {/* Images */}
             <div className="space-y-4">
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-bone">
+              <div className="sd-mask relative aspect-square overflow-hidden rounded-2xl bg-bone">
                 {product.imagePaths[selectedImage] && (
                   <Image
                     src={product.imagePaths[selectedImage]}
@@ -154,7 +154,7 @@ export default function ProductPage() {
                 <p className="text-sm text-ink/50 uppercase tracking-widest mb-2">
                   {product.category}
                 </p>
-                <h1 className="text-3xl md:text-4xl font-light mb-4">
+                <h1 className="sd-rise-soft text-3xl md:text-4xl font-light mb-4">
                   {product.name}
                 </h1>
 

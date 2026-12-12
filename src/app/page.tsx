@@ -39,7 +39,7 @@ export default function HomePage() {
               <div className="lg:col-span-3">
                 <div className="eyebrow text-ink/60">A Manifesto</div>
                 <div className="mt-10 hidden lg:block">
-                  <svg viewBox="0 0 80 80" className="w-20 h-20 text-moss animate-sway">
+                  <svg viewBox="0 0 80 80" className="w-20 h-20 text-moss sd-rotate">
                     <g fill="none" stroke="currentColor" strokeWidth="1">
                       <path d="M40 70 Q40 50 30 40 Q20 30 25 20" />
                       <circle cx="25" cy="20" r="6" />
@@ -202,7 +202,7 @@ export default function HomePage() {
               &ldquo;The arrangement <span className="italiana italic text-moss">arrived</span> right as the service began.
               Three people cried; one asked who made them. <span className="italiana italic text-oxblood">Cheyenne</span>, you composed a goodbye.&rdquo;
             </p>
-            <div className="mt-12 ornament-divider text-moss"><span className="display italic text-xl">✿</span></div>
+            <div className="mt-12 ornament-divider sd-rule text-moss"><span className="display italic text-xl">✿</span></div>
             <div className="mt-8 eyebrow text-ink/60">— M.D., Stapleton · February</div>
           </div>
         </section>

@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid lg:grid-cols-12 gap-10 mb-20">
           <div className="lg:col-span-7">
             <div className="eyebrow text-gold mb-6">An Invitation</div>
-            <h2 className="display text-5xl md:text-7xl font-light leading-[0.95]">
+            <h2 className="sd-rise-soft display text-5xl md:text-7xl font-light leading-[0.95]">
               Compose <span className="italiana italic text-blush">something</span><br />
               unforgettable.
             </h2>
@@ -30,7 +30,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="hairline opacity-30 mb-12" />
+        <div className="hairline sd-rule opacity-30 mb-12" />
 
         {/* Columns */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">

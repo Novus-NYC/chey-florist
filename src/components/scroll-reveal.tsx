@@ -2,41 +2,43 @@
 
 import { useEffect } from 'react';
 
-/**
- * Adds .is-visible to any .sd-rise / .sd-rise-soft / .sd-mask / .sd-drift /
- * .sd-drift-left when it enters the viewport. In browsers that support
- * `animation-timeline: view()` the CSS overrides this with a real
- * scroll-driven animation, so this is a no-op fallback.
- */
+const selector = '.sd-rise, .sd-rise-soft, .sd-mask';
+
 export function ScrollReveal() {
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (
+      CSS.supports('(animation-timeline: view()) and (animation-range: entry 0% entry 100%)') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) return;
 
-    // If the browser supports native scroll-driven animations, skip JS entirely.
-    const supportsNative =
-      typeof CSS !== 'undefined' &&
-      CSS.supports &&
-      CSS.supports('animation-timeline: view()');
-    if (supportsNative) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('is-visible');
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.1 });
 
-    const selector =
-      '.sd-rise, .sd-rise-soft, .sd-mask, .sd-drift, .sd-drift-left';
-    const targets = document.querySelectorAll<HTMLElement>(selector);
-    if (!targets.length) return;
+    const watch = (root: ParentNode) => {
+      if (root instanceof Element && root.matches(selector)) observer.observe(root);
+      root.querySelectorAll(selector).forEach((element) => observer.observe(element));
+    };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
+    watch(document);
+    const mutations = new MutationObserver((records) => {
+      for (const { addedNodes } of records) {
+        for (const node of Array.from(addedNodes)) {
+          if (node instanceof Element) watch(node);
         }
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
-    );
-    targets.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+      }
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return null;

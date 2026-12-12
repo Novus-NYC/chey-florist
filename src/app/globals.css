@@ -227,32 +227,24 @@ html, body {
    ────────────────────────────────────────────── */
 
 @keyframes scroll-rise {
-  from { opacity: 0; transform: translateY(60px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 44px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 @keyframes scroll-rise-soft {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 @keyframes scroll-mask-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+  from { clip-path: inset(0 0 18% 0); opacity: 0.55; }
+  to   { clip-path: inset(0); opacity: 1; }
 }
 @keyframes scroll-zoom-out {
   from { transform: scale(1.18); }
   to   { transform: scale(1); }
 }
-@keyframes scroll-drift-x {
-  from { transform: translateX(40px); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
-}
-@keyframes scroll-drift-x-neg {
-  from { transform: translateX(-40px); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
-}
 @keyframes scroll-parallax-y {
-  from { transform: translateY(-12%); }
-  to   { transform: translateY(12%); }
+  from { transform: translateY(-7%) scale(1.16); }
+  to   { transform: translateY(7%) scale(1.16); }
 }
 @keyframes scroll-marquee-x {
   from { transform: translateX(0); }
@@ -267,48 +259,47 @@ html, body {
   to   { transform: rotate(8deg); }
 }
 
-/* Defaults: hidden until visible (IntersectionObserver) */
-.sd-rise,
-.sd-rise-soft,
-.sd-mask,
-.sd-drift,
-.sd-drift-left {
-  opacity: 0;
+/* Without native timelines, animate once on entry and keep content visible
+   when JavaScript or IntersectionObserver is unavailable. */
+@supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
+  .sd-rise.is-visible { animation: scroll-rise 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  .sd-rise-soft.is-visible { animation: scroll-rise-soft 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  .sd-mask.is-visible { animation: scroll-mask-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 }
-.sd-rise.is-visible       { animation: scroll-rise        1.1s cubic-bezier(0.22,0.61,0.36,1) both; }
-.sd-rise-soft.is-visible  { animation: scroll-rise-soft   0.9s cubic-bezier(0.22,0.61,0.36,1) both; }
-.sd-mask.is-visible       { animation: scroll-mask-in     1.2s cubic-bezier(0.65,0,0.35,1) both; opacity: 1; }
-.sd-drift.is-visible      { animation: scroll-drift-x     1.1s cubic-bezier(0.22,0.61,0.36,1) both; }
-.sd-drift-left.is-visible { animation: scroll-drift-x-neg 1.1s cubic-bezier(0.22,0.61,0.36,1) both; }
 
 /* Native scroll-driven (progressive enhancement). When supported,
    the animation re-couples to the view timeline and ignores the
    IO toggle entirely. */
-@supports (animation-timeline: view()) {
-  .sd-rise, .sd-rise-soft, .sd-mask, .sd-drift, .sd-drift-left {
-    opacity: 0;
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  .sd-rise, .sd-rise-soft, .sd-mask {
+    animation-duration: auto;
+    animation-delay: 0s !important;
+    animation-timing-function: linear;
     animation-timeline: view();
-    animation-range: entry 0% entry 80%;
+    animation-range: entry 0% entry 65%;
     animation-fill-mode: both;
   }
   .sd-rise       { animation-name: scroll-rise; }
   .sd-rise-soft  { animation-name: scroll-rise-soft; }
-  .sd-mask       { animation-name: scroll-mask-in; opacity: 1; }
-  .sd-drift      { animation-name: scroll-drift-x; }
-  .sd-drift-left { animation-name: scroll-drift-x-neg; }
+  .sd-mask       { animation-name: scroll-mask-in; }
+
+  .sd-rule {
+    animation: scroll-progress linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+    transform-origin: left center;
+  }
 
   /* Continuous (cover) effects — driven the whole time element is in view */
   .sd-parallax {
     animation: scroll-parallax-y linear both;
     animation-timeline: view();
     animation-range: cover 0% cover 100%;
-    will-change: transform;
   }
   .sd-zoom {
     animation: scroll-zoom-out linear both;
     animation-timeline: view();
     animation-range: cover 0% cover 60%;
-    will-change: transform;
   }
   .sd-marquee-scroll {
     animation: scroll-marquee-x linear both;
@@ -328,16 +319,22 @@ html, body {
   }
 }
 
+/* Keyboard focus should reveal animated links and controls immediately. */
+:is(.sd-rise, .sd-rise-soft, .sd-mask):focus-within,
+a:focus-visible .sd-mask {
+  animation: none !important;
+}
+
 /* Stagger helper — apply with style={{animationDelay}} */
 .sd-stagger > * { animation-delay: var(--d, 0s); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sd-rise, .sd-rise-soft, .sd-mask, .sd-drift, .sd-drift-left,
-  .sd-parallax, .sd-zoom, .sd-marquee-scroll, .sd-rotate, .sd-progress {
+  .sd-rise, .sd-rise-soft, .sd-mask, .sd-rule, .sd-parallax, .sd-zoom,
+  .sd-marquee-scroll, .sd-rotate, .sd-progress, .reveal-up, .marquee-track {
     animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
+  }
+  .sd-progress {
+    display: none;
   }
 }
 
