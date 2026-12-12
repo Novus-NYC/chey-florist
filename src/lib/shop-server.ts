@@ -7,6 +7,12 @@ export function shopConfigured() {
   return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY);
 }
 
+export class ShopRequestError extends Error {
+  constructor(public status: number, public code?: string) {
+    super(`Shop service returned ${status}`);
+  }
+}
+
 export async function shopRequest<T>(
   path: string,
   { token, method = 'GET', body, prefer }: {
@@ -30,7 +36,10 @@ export async function shopRequest<T>(
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!response.ok) throw new Error(`Shop service returned ${response.status}`);
+  if (!response.ok) {
+    const detail = await response.json().catch(() => null);
+    throw new ShopRequestError(response.status, detail?.message ?? detail?.code);
+  }
   const payload = await response.text();
   return (payload ? JSON.parse(payload) : undefined) as T;
 }

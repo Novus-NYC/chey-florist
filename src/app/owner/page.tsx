@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ShopPage } from '@/components/shop-page';
 import { blogDate, requireOwner, shopRequest, type BlogPost } from '@/lib/shop-server';
+import { PurchaseForm } from './purchase-form';
 import { PostEditor } from './post-editor';
 
 type Customer = { id: string; email: string; created_at: string };
@@ -32,6 +33,7 @@ export default async function OwnerPage({ searchParams }: {
         <Link href="/account" className="underline">Account</Link>
         <a href="#post-editor" className="underline">Blog editor</a>
         <a href="#customers" className="underline">Customers</a>
+        <a href="#record-purchase" className="underline">Record purchase</a>
       </nav>
       <section id="post-editor" className="scroll-mt-24 border-t border-ink/15 pt-7 mb-12">
         <h2 className="display text-4xl mb-4">{post ? 'Edit post' : 'New blog post'}</h2>
@@ -69,6 +71,10 @@ export default async function OwnerPage({ searchParams }: {
           {page > 0 && <Link href={`/owner?page=${page - 1}#customers`} className="underline">Previous page</Link>}
           {customers.length > 50 && <Link href={`/owner?page=${page + 1}#customers`} className="underline">Next page</Link>}
         </div>
+      </section>
+      <section id="record-purchase" className="scroll-mt-24 border-t border-ink/15 pt-7 mt-12">
+        <h2 className="display text-4xl mb-4">Record a purchase</h2>
+        <PurchaseForm />
       </section>
     </ShopPage>
   );

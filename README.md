@@ -75,3 +75,7 @@ values ('OWNER_USER_UUID');
 ```
 
 The owner can then open **Owner dashboard** from **Account** to write or publish posts and view verified customer accounts.
+
+### Purchase history and rewards
+
+For a confirmed purchase, the owner records the order using the customer’s verified account email and a unique order reference. Enter the merchandise payment after discounts and before tax and delivery. Record any rewards applied to that order in $5 increments. Each $50 in recorded merchandise payments earns $5. Unused spend carries forward. This workflow uses the existing phone-order process.
