@@ -47,7 +47,7 @@ export default function AllProductsPage() {
 
       <main className="flex-1">
         {/* Header */}
-        <section className="border-b border-ink/15 pt-20 pb-14">
+        <section className="border-b border-ink/15 pt-14 pb-12">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="eyebrow text-gold mb-5 flex items-center gap-3">
               <span>The Entire</span>
@@ -85,7 +85,7 @@ export default function AllProductsPage() {
         </section>
 
         {/* Grid */}
-        <section className="py-20">
+        <section className="py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             {!loading && paginated.length > 0 ? (
               <>
@@ -122,7 +122,7 @@ export default function AllProductsPage() {
                 )}
               </>
             ) : (
-              <div className="py-32 text-center">
+              <div className="py-20 text-center">
                 <p className="display italic text-3xl text-ink/60">
                   {loading ? 'Gathering compositions…' : 'No arrangements match that search.'}
                 </p>

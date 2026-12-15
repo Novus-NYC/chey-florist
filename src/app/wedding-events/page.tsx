@@ -28,7 +28,7 @@ export default function WeddingEventsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-12 pb-20 md:pb-28">
+      <section className="relative pt-10 pb-16 md:pb-20">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="eyebrow text-ink/50 mb-8 flex items-center gap-3">
             <Link href="/" className="link-edit">Home</Link><span>/</span><span className="text-ink">Weddings</span>
@@ -76,7 +76,7 @@ export default function WeddingEventsPage() {
       </section>
 
       {/* Sub categories */}
-      <section className="border-y border-ink/15 bg-bone/50 py-24">
+      <section className="border-y border-ink/15 bg-bone/50 py-16">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
@@ -113,7 +113,7 @@ export default function WeddingEventsPage() {
       </section>
 
       {/* Specialties */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-16">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <div className="eyebrow text-ink/60">Specialties</div>
@@ -147,7 +147,7 @@ export default function WeddingEventsPage() {
       </section>
 
       {/* Process */}
-      <section className="border-y border-ink/15 bg-moss text-cream py-24 md:py-32 relative overflow-hidden">
+      <section className="border-y border-ink/15 bg-moss text-cream py-16 md:py-16 relative overflow-hidden">
         <div className="absolute -top-32 -right-32 w-[480px] h-[480px] blob bg-moss2 opacity-50" />
         <div className="absolute -bottom-40 -left-32 w-[520px] h-[520px] blob bg-ink opacity-40" />
         <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10">

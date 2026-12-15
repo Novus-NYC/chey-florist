@@ -49,7 +49,7 @@ export default function SympathyPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative pt-12 pb-20 md:pb-28">
+        <section className="relative pt-10 pb-16 md:pb-20">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="eyebrow text-ink/50 mb-8 flex items-center gap-3">
               <Link href="/" className="link-edit">Home</Link><span>/</span><span className="text-ink">Sympathy</span>
@@ -100,7 +100,7 @@ export default function SympathyPage() {
         </section>
 
         {/* Editorial body */}
-        <section className="border-y border-ink/15 bg-bone/50 py-24">
+        <section className="border-y border-ink/15 bg-bone/50 py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <div className="eyebrow text-ink/60">A Note on Sending Flowers</div>
@@ -122,7 +122,7 @@ export default function SympathyPage() {
         </section>
 
         {/* Sub-collections grid */}
-        <section className="py-24 md:py-32">
+        <section className="py-16 md:py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
               <div>
@@ -160,7 +160,7 @@ export default function SympathyPage() {
 
         {/* Featured products */}
         {!loading && products.length > 0 && (
-          <section className="pb-24 md:pb-32">
+          <section className="pb-16 md:pb-16">
             <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
                 <div>
@@ -193,7 +193,7 @@ export default function SympathyPage() {
         )}
 
         {/* CTA */}
-        <section className="pb-24">
+        <section className="pb-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="relative bg-ink text-cream overflow-hidden">
               <div className="absolute inset-0 opacity-25 sd-parallax">

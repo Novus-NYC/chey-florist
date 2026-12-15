@@ -35,7 +35,7 @@ export default function HomePage() {
       <main className="flex-1">
         <FeaturedArrangements />
         {/* MANIFESTO — editorial intro */}
-        <section className="relative overflow-hidden py-28 md:py-40">
+        <section className="relative overflow-hidden py-16 md:py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-3">
@@ -67,7 +67,7 @@ export default function HomePage() {
         </section>
 
         {/* STUDIO PRACTICES */}
-        <section className="border-y border-ink/15 bg-bone/60 py-24">
+        <section className="border-y border-ink/15 bg-bone/60 py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="grid md:grid-cols-3 gap-px bg-ink/10">
               {[
@@ -95,7 +95,7 @@ export default function HomePage() {
 
         {/* FEATURED ARRANGEMENTS */}
         {products.length > 0 && (
-          <section className="py-28 md:py-40">
+          <section className="py-16 md:py-16">
             <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
                 <div>
@@ -133,7 +133,7 @@ export default function HomePage() {
         )}
 
         {/* OCCASIONS — editorial poster grid */}
-        <section className="bg-moss text-cream py-28 md:py-40 relative overflow-hidden">
+        <section className="bg-moss text-cream py-16 md:py-16 relative overflow-hidden">
           <div className="absolute -top-32 -right-32 w-[480px] h-[480px] blob bg-moss2 opacity-50" />
           <div className="absolute -bottom-40 -left-32 w-[520px] h-[520px] blob bg-ink opacity-40" />
           <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10">
@@ -186,7 +186,7 @@ export default function HomePage() {
         </section>
 
         {/* TESTIMONIAL — pull quote */}
-        <section className="py-32 md:py-44">
+        <section className="py-16 md:py-16">
           <div className="max-w-5xl mx-auto px-6 lg:px-10 text-center">
             <div className="eyebrow text-gold mb-8">A Note Received</div>
             <p className="sd-rise display font-light text-4xl md:text-6xl leading-[1.05] tracking-[-0.01em] text-ink">
@@ -199,7 +199,7 @@ export default function HomePage() {
         </section>
 
         {/* CTA — bold finale */}
-        <section className="relative pb-28">
+        <section className="relative pb-10">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="relative bg-ink text-cream overflow-hidden rounded-[2px]">
               <div className="absolute inset-0 opacity-30 sd-parallax">

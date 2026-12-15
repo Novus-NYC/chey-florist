@@ -15,9 +15,9 @@ interface SectionProps {
 export function Section({ title, subtitle, eyebrow, number, children, className = '', align = 'left' }: SectionProps) {
   const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
   return (
-    <section className={`py-24 md:py-32 ${className}`}>
+    <section className={`py-16 md:py-16 ${className}`}>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div className={`flex flex-col ${alignCls} mb-14 md:mb-20`}>
+        <div className={`flex flex-col ${alignCls} mb-14 md:mb-14`}>
           <div className="eyebrow text-gold mb-5 flex items-center gap-3">
             {number && <span className="text-ink">{number}</span>}
             {number && <span className="w-10 h-px bg-ink/40" />}

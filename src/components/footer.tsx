@@ -4,11 +4,11 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-moss text-cream mt-32 border-t-4 border-oxblood">
+    <footer className="relative overflow-hidden bg-moss text-cream mt-0 border-t-4 border-oxblood">
       <div aria-hidden="true" className="footer-botanical" />
       <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 pb-10">
         {/* Top: invitation */}
-        <div className="grid lg:grid-cols-12 gap-10 mb-20">
+        <div className="grid lg:grid-cols-12 gap-10 mb-14">
           <div className="lg:col-span-7">
             <div className="eyebrow text-gold mb-6 flex items-center gap-4">
               <span className="h-px w-12 bg-gold" /> Floral design in Staten Island

@@ -9,7 +9,7 @@ export function EventOverview({ title, image, imageAlt, children }: {
   children: ReactNode;
 }) {
   return (
-    <section className="mx-auto grid max-w-[1200px] gap-10 px-6 py-12 md:grid-cols-2 md:items-center md:py-20 lg:gap-16">
+    <section className="mx-auto grid max-w-[1200px] gap-10 px-6 py-12 md:grid-cols-2 md:items-center md:py-16 lg:gap-16">
       <div>
         <h1 className="sd-rise-soft display mb-6 text-5xl text-moss md:text-7xl">{title}</h1>
         <div className="sd-rise-soft serif text-lg leading-relaxed">{children}</div>

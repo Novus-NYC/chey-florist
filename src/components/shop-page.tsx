@@ -6,7 +6,7 @@ export function ShopPage({ title, children }: { title: string; children: ReactNo
     <div className="min-h-screen flex flex-col">
       <AnnouncementBar />
       <Header />
-      <main className="w-full flex-1 max-w-4xl mx-auto px-6 py-14 md:py-20">
+      <main className="w-full flex-1 max-w-4xl mx-auto px-6 py-14 md:py-16">
         <h1 className="display text-5xl md:text-6xl mb-8">{title}</h1>
         {children}
       </main>

@@ -57,7 +57,7 @@ export default function CollectionPage() {
       <div className="min-h-screen flex flex-col">
         <AnnouncementBar />
         <Header />
-        <main className="flex-1 max-w-[1400px] mx-auto px-6 lg:px-10 py-32">
+        <main className="flex-1 max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
           <p className="eyebrow text-ink/50 animate-pulse">Gathering compositions…</p>
         </main>
         <Footer />
@@ -78,7 +78,7 @@ export default function CollectionPage() {
 
       <main className="flex-1">
         {/* Editorial header */}
-        <section className="border-b border-ink/15 pt-20 pb-16">
+        <section className="border-b border-ink/15 pt-14 pb-12">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="eyebrow text-ink/50 mb-8 flex items-center gap-3">
               <Link href="/" className="link-edit">Home</Link>
@@ -122,7 +122,7 @@ export default function CollectionPage() {
           </nav>
         )}
         {/* Products */}
-        <section className="py-20">
+        <section className="py-16">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             {products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
@@ -143,7 +143,7 @@ export default function CollectionPage() {
                 ))}
               </div>
             ) : (
-              <div className="py-32 text-center">
+              <div className="py-20 text-center">
                 <p className="display italic text-3xl text-ink/60 mb-4">The studio is being restocked.</p>
                 <p className="serif text-ink/70 mb-8">Call us — we always have more in the cooler than appears online.</p>
                 <a href="tel:(929) 216-7775" className="eyebrow border border-ink rounded-full px-6 py-3 inline-block hover:bg-ink hover:text-cream transition-colors">
