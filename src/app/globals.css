@@ -392,14 +392,18 @@ a:focus-visible .sd-mask {
 }
 
 .manifesto-flower {
-  width: 100%;
-  max-width: 270px;
-  height: 440px;
-  background: url('/media/botanical-engraving.webp') center / contain no-repeat;
-  opacity: 0.22;
+  position: absolute;
+  left: -180px;
+  top: 18%;
+  width: clamp(440px, 42vw, 680px);
+  height: 65%;
+  min-height: 480px;
+  background: url('/media/manifesto-rose.webp') center / contain no-repeat;
+  opacity: 0.16;
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
+  transform: rotate(-18deg);
+  -webkit-mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
   pointer-events: none;
 }
 

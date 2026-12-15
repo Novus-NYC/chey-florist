@@ -35,7 +35,7 @@ export default function HomePage() {
       <main className="flex-1">
         <FeaturedArrangements />
         {/* MANIFESTO — editorial intro */}
-        <section className="py-28 md:py-40">
+        <section className="relative overflow-hidden py-28 md:py-40">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-3">
