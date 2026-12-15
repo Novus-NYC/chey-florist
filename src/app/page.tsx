@@ -20,6 +20,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <div className="home-intro">
       <AnnouncementBar />
       <Header />
 
@@ -29,6 +30,7 @@ export default function HomePage() {
         ctaText="Enter the Atelier"
         ctaLink="/collections/all"
       />
+      </div>
 
       <main className="flex-1">
         <FeaturedArrangements />
