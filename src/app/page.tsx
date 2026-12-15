@@ -25,7 +25,7 @@ export default function HomePage() {
 
       <HeroBanner
         title="Le Jardin Privé"
-        imagePath="/media/party-1-f39d7f8bb6.webp"
+        imagePath="/chey-collection/puppy-lovers.webp"
         ctaText="Enter the Atelier"
         ctaLink="/collections/all"
       />

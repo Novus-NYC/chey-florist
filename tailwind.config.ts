@@ -5,14 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#1a1612",
-        bone: "#f0e6d2",
+        ink: "#103c2d",
+        bone: "#eee5d2",
         parchment: "#e9dcc0",
-        cream: "#f7efe0",
-        moss: "#2c3a26",
-        moss2: "#3a4a33",
-        oxblood: "#5a1f1f",
-        gold: "#a8804a",
+        cream: "#f7f0df",
+        moss: "#00452f",
+        moss2: "#145b43",
+        oxblood: "#800c25",
+        gold: "#d8ac57",
         blush: "#d4a59a",
         dust: "#8a7d6a",
       },
