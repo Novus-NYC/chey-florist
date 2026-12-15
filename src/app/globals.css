@@ -390,3 +390,27 @@ a:focus-visible .sd-mask {
   .hero-botanical-left { left: -18%; }
   .hero-botanical-right { right: -18%; }
 }
+
+.manifesto-flower {
+  width: 100%;
+  max-width: 270px;
+  height: 440px;
+  background: url('/media/botanical-engraving.webp') center / contain no-repeat;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.footer-botanical {
+  position: absolute;
+  right: -60px;
+  top: -90px;
+  width: min(37vw, 440px);
+  height: 520px;
+  background: url('/media/botanical-engraving.webp') center / contain no-repeat;
+  opacity: 0.12;
+  transform: rotate(20deg);
+  pointer-events: none;
+}

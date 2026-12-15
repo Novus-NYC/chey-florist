@@ -40,18 +40,7 @@ export default function HomePage() {
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-3">
                 <div className="eyebrow text-ink/60">A Manifesto</div>
-                <div className="mt-10 hidden lg:block">
-                  <svg viewBox="0 0 80 80" className="w-20 h-20 text-moss sd-rotate">
-                    <g fill="none" stroke="currentColor" strokeWidth="1">
-                      <path d="M40 70 Q40 50 30 40 Q20 30 25 20" />
-                      <circle cx="25" cy="20" r="6" />
-                      <circle cx="30" cy="40" r="4" />
-                      <path d="M40 70 Q40 55 50 45 Q60 35 55 22" />
-                      <circle cx="55" cy="22" r="5" />
-                      <path d="M40 70 Q42 60 48 56" />
-                    </g>
-                  </svg>
-                </div>
+                <div aria-hidden="true" className="manifesto-flower mt-8 hidden lg:block" />
               </div>
               <div className="lg:col-span-9">
                 <h2 className="sd-rise display font-light leading-[0.95] tracking-[-0.02em] text-ink text-4xl md:text-6xl lg:text-[5rem]">

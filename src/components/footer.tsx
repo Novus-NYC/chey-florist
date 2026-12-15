@@ -4,14 +4,17 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream mt-32">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-24 pb-12">
+    <footer className="relative overflow-hidden bg-moss text-cream mt-32 border-t-4 border-oxblood">
+      <div aria-hidden="true" className="footer-botanical" />
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 pt-20 pb-10">
         {/* Top: invitation */}
         <div className="grid lg:grid-cols-12 gap-10 mb-20">
           <div className="lg:col-span-7">
-            <div className="eyebrow text-gold mb-6">An Invitation</div>
+            <div className="eyebrow text-gold mb-6 flex items-center gap-4">
+              <span className="h-px w-12 bg-gold" /> Floral design in Staten Island
+            </div>
             <h2 className="sd-rise-soft display text-5xl md:text-7xl font-light leading-[0.95]">
-              Compose <span className="italiana italic text-blush">something</span><br />
+              Compose <span className="italiana italic text-[#f0c66f]">something</span><br />
               unforgettable.
             </h2>
           </div>
@@ -20,17 +23,17 @@ export function Footer() {
               Tell us the occasion, the colors you adore, the person you'd like to move — we'll arrange the rest by hand.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href="tel:(929) 216-7775" className="eyebrow border border-cream/40 rounded-full px-6 py-3 hover:bg-cream hover:text-ink transition-all duration-500">
+              <a href="tel:(929) 216-7775" className="eyebrow border border-gold px-6 py-3 hover:bg-gold hover:text-ink transition-all duration-500">
                 Call the studio
               </a>
-              <Link href="/contact" className="eyebrow bg-cream text-ink rounded-full px-6 py-3 hover:bg-blush transition-all duration-500">
+              <Link href="/contact" className="eyebrow bg-oxblood text-cream px-6 py-3 hover:bg-[#a11735] transition-all duration-500">
                 Send a note ↗
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="hairline sd-rule opacity-30 mb-12" />
+        <div className="h-px bg-gold/50 sd-rule mb-12" />
 
         {/* Columns */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
@@ -68,7 +71,7 @@ export function Footer() {
               <li className="flex justify-between"><span>Sun</span><span className="text-cream/60">9 – 4</span></li>
               <li className="flex justify-between"><span>Mon</span><span className="text-cream/60">10 – 6</span></li>
               <li className="flex justify-between"><span>Tue</span><span className="text-cream/60">10 – 6</span></li>
-              <li className="flex justify-between"><span>Wed</span><span className="text-oxblood/80 italic">closed</span></li>
+              <li className="flex justify-between"><span>Wed</span><span className="text-[#f0c66f] italic">closed</span></li>
               <li className="flex justify-between"><span>Thu</span><span className="text-cream/60">10 – 6</span></li>
               <li className="flex justify-between"><span>Fri</span><span className="text-cream/60">10 – 7</span></li>
               <li className="flex justify-between"><span>Sat</span><span className="text-cream/60">10 – 7</span></li>
@@ -76,11 +79,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="hairline opacity-30 mb-8" />
+        <div className="h-px bg-gold/50 mb-8" />
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 eyebrow text-cream/50">
           <span>© 2026 · Chey Florist · Staten Island, NY</span>
-          <span className="display italic text-cream/80">Le Jardin Privé</span>
+          <span className="display italic text-xl text-gold">Flowers for every occasion</span>
           <span>
             Hand-arranged. Never wired.{' '}
             <a
